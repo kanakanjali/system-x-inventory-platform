@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System X — Multi-Zone Inventory & Cache Monitor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>System X</h1>
+      <p class="subtitle">Multi-Branch Inventory &amp; Cache-Aside Operations</p>
+    </div>
+    <div class="controls">
+      <label for="zoneFilter" class="sr-only">Filter by physical zone</label>
+      <select id="zoneFilter" aria-label="Filter by physical zone">
+        <option value="">All 3 Physical Zones</option>
+      </select>
+      <button id="refreshBtn" type="button">Refresh Inventory</button>
+      <button id="batchBtn" type="button" class="primary">Simulate Batch Update</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="zonesHeading" class="panel">
+      <h2 id="zonesHeading">Synthetic Physical Zones</h2>
+      <div id="zonesGrid" class="zones-grid"></div>
+    </section>
+
+    <section aria-labelledby="metricsHeading" class="panel">
+      <h2 id="metricsHeading">Live Latency &amp; Cache Metrics</h2>
+      <div id="metricsGrid" class="metrics-grid">
+        <div class="metric-card"><span>Last Read</span><strong id="lastCacheStatus">—</strong></div>
+        <div class="metric-card"><span>Cache Hits</span><strong id="cacheHits">0</strong></div>
+        <div class="metric-card"><span>Cache Misses</span><strong id="cacheMisses">0</strong></div>
+        <div class="metric-card"><span>Hit Avg</span><strong id="hitAvg">0 ms</strong></div>
+        <div class="metric-card"><span>Miss Avg</span><strong id="missAvg">0 ms</strong></div>
+        <div class="metric-card"><span>Reduction</span><strong id="reductionPct">0%</strong></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="inventoryHeading" class="panel">
+      <h2 id="inventoryHeading">Branch Inventory</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Zone</th>
+              <th>Branch</th>
+              <th>SKU</th>
+              <th>Item</th>
+              <th>Category</th>
+              <th>Quantity</th>
+              <th>Reorder Level</th>
+              <th>Unit Cost</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryBody"></tbody>
+        </table>
+      </div>
+      <p id="statusBanner" role="status" aria-live="polite" class="status-banner"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
